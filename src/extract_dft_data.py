@@ -17,10 +17,10 @@ from ase.io import read, write
 from ase.calculators.singlepoint import SinglePointCalculator
 
 
-root_dir = Path(".")
+root_dir = Path("data/raw")
 compound = "GaAs"
 
-output_xyz = Path("all_data_GaAs.xyz")
+output_xyz = Path("data/processed/all_data_GaAs.xyz")
 
 patterns = [
     "fonones_a_*/*merged.out",
@@ -57,20 +57,16 @@ for out_file in out_files:
         except Exception:
             stress = None
 
-        if stress is None:
-            atoms.calc = SinglePointCalculator(
-                atoms,
-                energy=energy,
-                forces=forces,
-            )
-        else:
-            atoms.calc = SinglePointCalculator(
-                atoms,
-                energy=energy,
-                forces=forces,
-                stress=stress,
-            )
+        atoms.calc = SinglePointCalculator(
+            atoms,
+            energy=energy,
+            forces=forces,
+        )
 
+        atoms.info["REF_energy"] = energy
+        atoms.info["REF_forces"] = forces
+        if stress is not None:
+            atoms.info["REF_stress"] = stress
         atoms.info["config_type"] = "phonopy_volume"
         atoms.info["source_file"] = str(out_file)
 

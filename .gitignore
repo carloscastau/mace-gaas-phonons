@@ -5,27 +5,19 @@ __pycache__/
 .venv/
 venv/
 
-# Datos y Modelos (Ignorar archivos pesados)
+# Datos crudos y pesados
 data/raw/*
-data/processed/*
-models/*.model
-models/*.pt
-models/checkpoints/
+!data/raw/.gitkeep
 
-# Logs y Resultados
-logs/
+# Logs y resultados pesados
+logs/*.log
 results/*.dat
 results/*.txt
 results/figures/*.pdf
 results/figures/*.png
-
-# Archivos de OS
-.DS_Store
-
-# Excepciones (Mantener la estructura de carpetas vacías)
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-!models/.gitkeep
 !logs/.gitkeep
 !results/.gitkeep
 !results/figures/.gitkeep
+
+# Archivos de OS
+.DS_Store

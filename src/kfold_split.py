@@ -236,23 +236,25 @@ def main():
         seed=args.seed
     )
 
-    # Guardar splits
+    # Guardar splits en el mismo directorio del archivo de entrada
+    input_dir = Path(args.input).parent
     outputs = {
-        'train_GaAs.xyz': splits['train'],
-        'valid_GaAs.xyz': splits['valid'],
-        'test_GaAs.xyz': splits['test']
+        input_dir / 'train_GaAs.xyz': splits['train'],
+        input_dir / 'valid_GaAs.xyz': splits['valid'],
+        input_dir / 'test_GaAs.xyz': splits['test']
     }
 
     print("\n[INFO] Guardando archivos:")
-    for filename, structs in outputs.items():
-        write(filename, structs, format='extxyz')
-        print(f"  ✓ {filename}: {len(structs)} configuraciones")
+    for filepath, structs in outputs.items():
+        write(filepath, structs, format='extxyz')
+        print(f"  ✓ {filepath}: {len(structs)} configuraciones")
 
     print("\n" + "=" * 60)
     print("COMPLETADO.")
     print("=" * 60)
     print("\nLos archivos están listos para entrenar MACE:")
-    print("  mace-train train_GaAs.xyz valid_GaAs.xyz ...")
+    input_dir = Path(args.input).parent
+    print(f"  mace-run-train --train_file {input_dir}/train_GaAs.xyz --valid_file {input_dir}/valid_GaAs.xyz ...")
 
 
 if __name__ == '__main__':
