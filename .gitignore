@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Datos y Modelos (Ignorar archivos pesados)
+data/raw/*
+data/processed/*
+models/*.model
+models/*.pt
+models/checkpoints/
+
+# Logs y Resultados
+logs/
+results/*.dat
+results/*.txt
+results/figures/*.pdf
+results/figures/*.png
+
+# Archivos de OS
+.DS_Store
+
+# Excepciones (Mantener la estructura de carpetas vacías)
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!models/.gitkeep
+!logs/.gitkeep
+!results/.gitkeep
+!results/figures/.gitkeep

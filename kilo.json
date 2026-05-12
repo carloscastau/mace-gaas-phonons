@@ -1,0 +1,20 @@
+{
+  "name": "MLIP-GaAs",
+  "version": "0.1.0",
+  "description": "Pipeline de Machine Learning Interatomic Potentials para GaAs usando MACE-Torch, Phonopy y ASE",
+  "commands": [
+    "data-augmentation",
+    "kfold-split",
+    "phonon-validation"
+  ],
+  "environment": {
+    "python": ">=3.9",
+    "dependencies": [
+      "ase>=3.22",
+      "phonopy>=2.0",
+      "mace-torch>=0.3",
+      "numpy>=1.21",
+      "matplotlib>=3.3"
+    ]
+  }
+}
